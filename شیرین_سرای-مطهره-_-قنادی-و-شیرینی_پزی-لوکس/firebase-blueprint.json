@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Bakery product item managed by store administrator and displayed in storefront",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 160 },
+        "categorySlug": { "type": "string", "maxLength": 80 },
+        "categoryName": { "type": "string", "maxLength": 120 },
+        "subcategory": { "type": "string", "maxLength": 120 },
+        "shortDescription": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "unitType": { "type": "string", "enum": ["kg", "piece", "cup", "box"], "maxLength": 20 },
+        "unitLabel": { "type": "string", "maxLength": 60 },
+        "weightOrCount": { "type": "string", "maxLength": 80 },
+        "stock": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "ingredients": { "type": "string", "maxLength": 600 },
+        "storageConditions": { "type": "string", "maxLength": 400 },
+        "allergens": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "galleryImages": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "categorySlug", "categoryName", "price", "unitType", "unitLabel", "inStock", "imageUrl", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category definition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "subcategories": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "description", "imageUrl", "sortOrder", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional discount campaign or coupon code",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 500 },
+        "code": { "type": "string", "maxLength": 40 },
+        "discountPercent": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "categorySlug": { "type": "string", "maxLength": 80 },
+        "validUntil": { "type": "string", "maxLength": 60 },
+        "conditions": { "type": "string", "maxLength": 400 },
+        "isActive": { "type": "boolean" },
+        "badgeText": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "code", "discountPercent", "minOrderAmount", "validUntil", "isActive", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile, saved delivery details, and wishlist",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "province": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 500 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "savedAddresses": { "type": "array" },
+        "wishlistIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer storefront order with delivery and status tracking",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "province": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 500 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "deliveryDate": { "type": "string", "maxLength": 40 },
+        "deliveryTime": { "type": "string", "maxLength": 40 },
+        "deliveryMethod": { "type": "string", "enum": ["ارسال با پیک ویژه", "تحویل حضوری"], "maxLength": 40 },
+        "paymentMethod": { "type": "string", "enum": ["پرداخت آزمایشی (دمو)", "پرداخت در محل (پس از تأیید)"], "maxLength": 60 },
+        "paymentStatus": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountCode": { "type": "string", "maxLength": 40 },
+        "discountAmount": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["ثبت سفارش", "تأیید سفارش", "در حال آماده‌سازی", "آماده تحویل", "ارسال شده", "تحویل داده شده", "لغو شده"],
+          "maxLength": 40
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "userId", "customerName", "phone", "province", "city", "address", "deliveryDate", "deliveryTime", "deliveryMethod", "paymentMethod", "items", "subtotal", "shippingCost", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "CustomCakeRequest": {
+      "title": "CustomCakeRequest",
+      "description": "Custom cake configurator request submitted by customer",
+      "type": "object",
+      "properties": {
+        "requestCode": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "cakeType": { "type": "string", "maxLength": 80 },
+        "cakeFlavor": { "type": "string", "maxLength": 80 },
+        "creamFlavor": { "type": "string", "maxLength": 80 },
+        "weightKg": { "type": "number" },
+        "tiers": { "type": "number" },
+        "colorPalette": { "type": "string", "maxLength": 120 },
+        "designStyle": { "type": "string", "maxLength": 160 },
+        "inscription": { "type": "string", "maxLength": 160 },
+        "deliveryDate": { "type": "string", "maxLength": 40 },
+        "deliveryTime": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "referenceImageName": { "type": "string", "maxLength": 200 },
+        "estimatedPrice": { "type": "number" },
+        "quotedPrice": { "type": "number" },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "status": {
+          "type": "string",
+          "enum": ["ثبت درخواست", "در حال بررسی قیمت", "قیمت‌گذاری شده", "تأیید و در حال آماده‌سازی", "آماده تحویل", "تحویل داده شده", "لغو شده"],
+          "maxLength": 60
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestCode", "userId", "customerName", "phone", "cakeType", "cakeFlavor", "creamFlavor", "weightKg", "tiers", "colorPalette", "designStyle", "deliveryDate", "deliveryTime", "estimatedPrice", "quotedPrice", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product review awaiting or after admin approval",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "isApproved": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "productId", "productName", "rating", "comment", "isApproved", "isSample", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry sent from the Contact Us page",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "subject", "message", "isRead", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Customer email subscribed to store newsletter",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Editable storefront contact details, shipping fees, and social links",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "workingHours": { "type": "string", "maxLength": 160 },
+        "instagramHandle": { "type": "string", "maxLength": 120 },
+        "telegramHandle": { "type": "string", "maxLength": 120 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "shippingFee": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "mapNote": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phone", "address", "workingHours", "shippingFee", "freeShippingThreshold", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Admin-managed product overrides and custom products"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Admin-managed category overrides"
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Active discount coupons and promotional offers"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile, delivery address, and wishlist"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and fulfillment status"
+    },
+    "/customCakes/{requestId}": {
+      "schema": { "$ref": "#/entities/CustomCakeRequest" },
+      "description": "Custom cake orders and admin quotations"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews moderated by admin"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer inquiries submitted via Contact Us form"
+    },
+    "/newsletterSubscribers/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records"
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Editable storefront contact and shipping configuration"
+    }
+  }
+}

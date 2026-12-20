@@ -1,12 +1,12 @@
 import { Category, Offer, Product, Review, StoreSettings } from '../types';
 
 export const IMAGES = {
-  hero: '/src/assets/images/hero_bakery_showcase_1797598838241.jpg',
-  cakes: '/src/assets/images/category_cakes_collection_1797598837774.jpg',
-  desserts: '/src/assets/images/category_desserts_tarts_1797598838627.jpg',
-  pastries: '/src/assets/images/category_persian_pastries_1797598838912.jpg',
-  cookies: '/src/assets/images/category_cookies_chocolates_1797598839056.jpg',
-  giftBoxes: '/src/assets/images/category_gift_boxes_1797598840565.jpg',
+  hero: '/images/hero_bakery_showcase_1797598838241.jpg',
+  cakes: '/images/category_cakes_collection_1797598837774.jpg',
+  desserts: '/images/category_desserts_tarts_1797598838627.jpg',
+  pastries: '/images/category_persian_pastries_1797598838912.jpg',
+  cookies: '/images/category_cookies_chocolates_1797598839056.jpg',
+  giftBoxes: '/images/category_gift_boxes_1797598840565.jpg',
 };
 
 export const CATEGORIES: Category[] = [
